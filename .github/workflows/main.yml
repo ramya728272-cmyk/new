@@ -1,0 +1,18 @@
+name: Windows CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show system info
+        run: systeminfo
+
+      - name: Run PowerShell script
+        run: |
+          Write-Host "This is a CI runner, not RDP server"
